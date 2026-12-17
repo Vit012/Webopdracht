@@ -1,0 +1,131 @@
+*{
+    margin:auto;
+    color:white;
+}
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #00012a;
+   }
+nav a{
+    color: #6c757d;
+    text-decoration: none;
+}
+nav a:hover {
+    color: white;
+}
+input[type=text] {
+    border: none;
+    margin-left: 16px;
+    color: black;
+}
+.current{
+    color:white;
+}
+#rechts a {
+    margin-left: 15px;
+}
+#links a{
+    color: white;
+}
+header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 550px;
+    background-color: black;
+    overflow: hidden;
+}
+.foto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+}
+main{
+    background-color: black;
+    padding: 1rem;  
+}
+.trending{
+    padding-top: 3rem;
+
+}
+.trending h2{
+    color:rgb(171, 171, 171);
+}
+.poster {
+    display: flex;
+    gap: 20px;
+    overflow: auto;
+    scrollbar-width: none;
+}   
+
+.poster article {
+    flex-shrink: 0;
+    width: 180px;
+    height: 270px;
+    background-color: #6c757d;
+    border-radius: 8px;
+}
+.mylist {
+    padding-top: 3rem;
+}
+
+.mylist a {
+    color:rgb(171, 171, 171);
+    text-decoration: none;
+}
+.mylist a:hover {
+    color:white;
+}
+footer{
+    padding: 3rem;
+    background: #00012a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+footer a{
+    padding: 1rem;
+    padding-left: 0rem;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16pt;
+}
+footer a:hover{
+    color:rgb(126, 171, 255);
+}
+#linkjes {
+    margin-bottom: 1rem;
+}
+footer p{
+    font-size:12pt;
+    color:rgb(171, 171, 171);
+}
+#adspot{
+    width:600px;
+    height:75px;
+    background-color: #6c757d;
+    border-style: solid;
+    border-color: lightgray;
+}
+
+@media screen and (max-width: 600px){
+    header {
+        height: 300px;
+    }
+    #adspot {
+        display: none;
+    }
+}
