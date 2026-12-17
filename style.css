@@ -129,3 +129,215 @@ footer p{
         display: none;
     }
 }
+
+/* ===== My List pagina (Vito) ===== */
+
+/* Alleen voor de My List pagina.
+   Elke regel begint met #mylist-pagina. Zo verandert deze stijl niets
+   aan de andere pagina's van de groep, en andersom ook niet. */
+
+#mylist-pagina {
+  /* Kleuren op één plek: pas ze hier aan en alles verandert mee */
+  --donker: #1f2a44;
+  --accent: #e8590c;
+  --achtergrond: #f3f4f8;
+  --kaart: #ffffff;
+
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Jullie bovenste regel "* { margin: auto; color: white; }" geldt voor ALLES.
+   Deze regel zet dat binnen My List terug naar normaal.
+   :where() maakt hem "zwak": alle regels hieronder winnen ervan. */
+#mylist-pagina :where(*) {
+  margin: 0;
+  color: #222;
+}
+
+/* Titelbalk bovenaan */
+#mylist-pagina .titelbalk {
+  background: var(--donker);
+  color: white;
+  text-align: center;
+  padding: 28px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+#mylist-pagina .titelbalk h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: white;
+  text-align: center;
+}
+
+#mylist-pagina .titelbalk p {
+  color: white;
+  margin: 8px 0 0;
+  opacity: 0.8;
+}
+
+/* Witte kaarten met schaduw */
+#mylist-pagina .kaart {
+  background: var(--kaart);
+  color: #222;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#mylist-pagina h2 {
+  margin: 0 0 16px;
+  color: #222;
+  text-align: left;
+}
+
+/* Invoervelden en knoppen */
+#mylist-pagina input,
+#mylist-pagina select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #222;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: auto;
+  box-sizing: border-box;
+}
+
+#mylist-pagina button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  width: auto;
+}
+
+#mylist-pagina button:hover {
+  opacity: 0.85;
+}
+
+#mylist-pagina .zoekbalk {
+  display: flex;
+  gap: 8px;
+}
+
+#mylist-pagina .zoekbalk input {
+  flex: 1;
+}
+
+#mylist-pagina .keuzes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+#mylist-pagina .keuzes label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+#mylist-pagina .keuzes input {
+  width: 110px;
+}
+
+/* Zoekresultaten: vakjes van links naar rechts */
+#mylist-pagina #resultaten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+#mylist-pagina .vakje {
+  width: 150px;
+  background: var(--achtergrond);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+#mylist-pagina .vakje:hover {
+  transform: translateY(-4px);
+}
+
+#mylist-pagina .vakje img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+#mylist-pagina .vakje p {
+  margin: 10px 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Tabel */
+#mylist-pagina table {
+  background: none;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#mylist-pagina th {
+  text-align: left;
+  color: #777;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+#mylist-pagina th,
+#mylist-pagina td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+#mylist-pagina td img {
+  width: 46px;
+  border-radius: 4px;
+}
+
+#mylist-pagina .status {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+#mylist-pagina .verwijder {
+  background: #ddd;
+  color: #333;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* Achtergrond: vervaagde poster, vast op het scherm */
+#achtergrond {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: #1f2a44;
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) brightness(0.5);
+  transform: scale(1.2);
+  transition: background-image 0.5s;
+}
+
+/* Op een smal scherm (telefoon) */
+@media (max-width: 500px) {
+  #mylist-pagina .zoekbalk {
+    flex-direction: column;
+  }
+}
