@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 	<head>
-		<title>Movie Rater</title>
+		<meta charset="UTF-8">
+		<title>My List - Movie Rater</title>
 		<link rel="stylesheet" type="text/css" href="style.css">
 	</head>
-	
+
 	<body>
+		<!-- Vervaagde filmposter als achtergrond (JavaScript vult hem) -->
+		<div id="achtergrond"></div>
+
 		<nav>
 			<div id="links">
 				<a href="index.html">logo</a>
@@ -18,23 +22,64 @@
 			</div>
 		</nav>
 
-		<main>
-			<h1>My List</h1>
-		</main>
-		
+		<!-- Alles van My List staat in dit vak. de opmaak ervan begint met #mylist-pagina -->
+		<div id="mylist-pagina">
+			<div class="titelbalk">
+				<h1>Mijn lijst</h1>
+				<p>Zoek een film en houd bij wat je kijkt</p>
+			</div>
+
+			<!-- Stap 1: zoek een film -->
+			<section class="kaart">
+				<h2>Zoek een film</h2>
+				<div class="zoekbalk">
+					<input id="zoekveld" placeholder="Bijvoorbeeld: Finding Nemo">
+					<button onclick="zoekFilm()">Zoeken</button>
+				</div>
+
+				<!-- Stap 2: kies status en cijfer, klik daarna bij een film op Toevoegen -->
+				<div class="keuzes">
+					<label>Status
+						<select id="status">
+							<option>Wil ik kijken</option>
+							<option>Aan het kijken</option>
+							<option>Gekeken</option>
+						</select>
+					</label>
+					<label>Cijfer
+						<input id="cijfer" type="number" min="1" max="10" placeholder="1 t/m 10">
+					</label>
+				</div>
+
+				<!-- Hier komen de zoekresultaten -->
+				<div id="resultaten"></div>
+			</section>
+
+			<section class="kaart">
+				<h2>Mijn films</h2>
+				<table>
+					<tr><th>Poster</th><th>Titel</th><th>Status</th><th>Cijfer</th><th></th></tr>
+					<tbody id="lijst"></tbody>
+				</table>
+			</section>
+		</div>
+
 		<footer>
-    		<div class="footer-links">
-       			<div id="linkjes">
+			<div class="footer-links">
+				<div id="linkjes">
 					<a href="#">About</a>
 					<a href="#">Apps</a>
 					<a href="#">API</a>
 					<a href="#">Contact</a>
 				</div>
-        		<p>2026 IUW project. Made by Alec Tan, Vito Wijngaard, Daan van Bokhove, Rody Silanoe</p>
-    		</div>
+				<p>2026 IUW project. Made by Alec Tan, Vito Wijngaard, Daan van Bokhove, Rody Silanoe</p>
+				<p>Filmgegevens via OMDb API.</p>
+			</div>
 			<div id="adspot">
-				<p>advertisementjjj</p>
+				<p>advertisement</p>
 			</div>
 		</footer>
+
+		<script src="mylist.js"></script>
 	</body>
 </html>
